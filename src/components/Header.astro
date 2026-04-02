@@ -8,7 +8,6 @@ const navItems = [
   { href: '/projects', label: 'Projects' },
   { href: '/now', label: 'Now' },
   { href: '/about', label: 'About' },
-  { href: '/search', label: 'Search' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -27,11 +26,23 @@ const currentPath = Astro.url.pathname;
           {item.label}
         </a>
       ))}
+      <a href="/search" class="search-btn" aria-label="Search" title="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </a>
       <ThemeToggle />
     </nav>
 
     <!-- Mobile: theme toggle + hamburger -->
     <div class="mobile-controls">
+      <a href="/search" class="search-btn" aria-label="Search" title="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </a>
       <ThemeToggle />
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -116,6 +127,23 @@ const currentPath = Astro.url.pathname;
   .nav-link:hover,
   .nav-link.active {
     color: var(--accent);
+  }
+
+  .search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .search-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   /* Mobile controls */

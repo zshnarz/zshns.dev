@@ -10,22 +10,21 @@ import Base from '../layouts/Base.astro';
   </div>
 </Base>
 
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+
 <script is:inline>
-  async function loadPagefind() {
-    const pagefind = await import('/pagefind/pagefind.js');
-    pagefind.init();
-
-    const ui = new pagefind.PagefindUI({
-      element: '#search',
-      showSubResults: true,
-      showImages: false,
-    });
-  }
-
-  // Try to load Pagefind — will only work after `npx pagefind --site dist`
-  loadPagefind().catch(() => {
-    document.getElementById('search').innerHTML =
-      '<p style="color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.9rem;">Search is available after the site is built and deployed. Run <code>npx pagefind --site dist</code> to enable it locally.</p>';
+  window.addEventListener('DOMContentLoaded', function() {
+    if (typeof PagefindUI !== 'undefined') {
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+      });
+    } else {
+      document.getElementById('search').innerHTML =
+        '<p style="color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.9rem;">Search will be available once the site is deployed.</p>';
+    }
   });
 </script>
 
