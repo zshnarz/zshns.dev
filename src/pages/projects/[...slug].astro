@@ -1,0 +1,27 @@
+---
+// Individual project page
+import Project from '../../layouts/Project.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map(project => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Project
+  title={project.data.title}
+  description={project.data.description}
+  date={project.data.date}
+  tech={project.data.tech}
+  repo={project.data.repo}
+  url={project.data.url}
+  status={project.data.status}
+>
+  <Content />
+</Project>
