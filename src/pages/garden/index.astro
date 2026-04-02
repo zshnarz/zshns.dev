@@ -1,0 +1,59 @@
+---
+// Garden listing page — grouped by status
+import Base from '../../layouts/Base.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('garden', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const evergreen = notes.filter(n => n.data.status === 'evergreen');
+const growing = notes.filter(n => n.data.status === 'growing');
+const seedlings = notes.filter(n => n.data.status === 'seedling');
+---
+<Base title="Garden" description="A digital garden of notes, ideas, and things I'm learning.">
+  <div class="wide">
+    <header class="page-header">
+      <h1>Garden</h1>
+      <p class="page-description">A collection of notes and ideas at various stages of growth. Seedlings are rough; evergreens are mature.</p>
+    </header>
+
+    {evergreen.length > 0 && (
+      <section>
+        <div class="section-header">Evergreen</div>
+        {evergreen.map(note => (
+          <NoteCard title={note.data.title} status={note.data.status} tags={note.data.tags} slug={note.id} date={note.data.date} />
+        ))}
+      </section>
+    )}
+
+    {growing.length > 0 && (
+      <section>
+        <div class="section-header">Growing</div>
+        {growing.map(note => (
+          <NoteCard title={note.data.title} status={note.data.status} tags={note.data.tags} slug={note.id} date={note.data.date} />
+        ))}
+      </section>
+    )}
+
+    {seedlings.length > 0 && (
+      <section>
+        <div class="section-header">Seedlings</div>
+        {seedlings.map(note => (
+          <NoteCard title={note.data.title} status={note.data.status} tags={note.data.tags} slug={note.id} date={note.data.date} />
+        ))}
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page-description {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+  }
+
+  section {
+    margin-bottom: var(--space-xl);
+  }
+</style>

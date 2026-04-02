@@ -1,0 +1,26 @@
+---
+// Individual garden note page
+import Note from '../../layouts/Note.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('garden');
+  return notes.map(note => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+<Note
+  title={note.data.title}
+  description={note.data.description}
+  date={note.data.date}
+  updated={note.data.updated}
+  tags={note.data.tags}
+  status={note.data.status}
+>
+  <Content />
+</Note>
