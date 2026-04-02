@@ -2,6 +2,7 @@
 // Individual blog post page
 import Post from '../../layouts/Post.astro';
 import { getCollection, render } from 'astro:content';
+import { getReadTime } from '../../utils/readTime';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -13,12 +14,14 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const readTime = getReadTime(post.body || '');
 ---
 <Post
   title={post.data.title}
   description={post.data.description}
   date={post.data.date}
   tags={post.data.tags}
+  readTime={readTime}
 >
   <Content />
 </Post>

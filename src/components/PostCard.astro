@@ -9,9 +9,10 @@ interface Props {
   tags: string[];
   slug: string;
   cover?: string;
+  readTime?: string;
 }
 
-const { title, description, date, tags, slug, cover } = Astro.props;
+const { title, description, date, tags, slug, cover, readTime } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -21,7 +22,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 ---
 <article class="card">
   {cover && <img src={cover} alt="" class="card-cover" loading="lazy" />}
-  <div class="card-meta">{formattedDate}</div>
+  <div class="card-meta">{formattedDate}{readTime && <span> &middot; {readTime}</span>}</div>
   <h3 class="card-title"><a href={`/blog/${slug}`}>{title}</a></h3>
   <p class="card-excerpt">{description}</p>
   <TagList tags={tags} />

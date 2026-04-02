@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
+import { getReadTime } from '../../utils/readTime';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -21,6 +22,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
         tags={post.data.tags}
         slug={post.id}
         cover={post.data.cover}
+        readTime={getReadTime(post.body || '')}
       />
     ))}
   </div>

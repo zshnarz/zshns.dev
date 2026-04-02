@@ -8,20 +8,38 @@ interface Props {
   description: string;
   date: Date;
   tags: string[];
+  readTime: string;
 }
 
-const { title, description, date, tags } = Astro.props;
+const { title, description, date, tags, readTime } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
+
+const siteUrl = Astro.site?.toString() || 'https://zshn.dev';
+const postUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: description,
+  datePublished: date.toISOString(),
+  url: postUrl,
+  author: {
+    '@type': 'Person',
+    name: 'zshn',
+    url: siteUrl,
+  },
+};
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} jsonLd={jsonLd}>
   <article>
     <header class="page-header prose">
-      <div class="card-meta">{formattedDate}</div>
+      <div class="card-meta">{formattedDate} &middot; {readTime}</div>
       <h1>{title}</h1>
       <p class="page-description">{description}</p>
       <TagList tags={tags} />

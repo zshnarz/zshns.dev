@@ -10,9 +10,10 @@ interface Props {
   updated?: Date;
   tags: string[];
   status: 'seedling' | 'growing' | 'evergreen';
+  readTime: string;
 }
 
-const { title, description, date, updated, tags, status } = Astro.props;
+const { title, description, date, updated, tags, status, readTime } = Astro.props;
 
 const statusLabels = {
   seedling: 'Seedling',
@@ -39,6 +40,7 @@ const formattedUpdated = updated?.toLocaleDateString('en-US', {
         <span class={`status status--${status}`}>{statusLabels[status]}</span>
         <span>Planted {formattedDate}</span>
         {formattedUpdated && <span> &middot; Updated {formattedUpdated}</span>}
+        <span> &middot; {readTime}</span>
       </div>
       <h1>{title}</h1>
       {description && <p class="page-description">{description}</p>}

@@ -2,6 +2,7 @@
 // Individual garden note page
 import Note from '../../layouts/Note.astro';
 import { getCollection, render } from 'astro:content';
+import { getReadTime } from '../../utils/readTime';
 
 export async function getStaticPaths() {
   const notes = await getCollection('garden');
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 const { Content } = await render(note);
+const readTime = getReadTime(note.body || '');
 ---
 <Note
   title={note.data.title}
@@ -21,6 +23,7 @@ const { Content } = await render(note);
   updated={note.data.updated}
   tags={note.data.tags}
   status={note.data.status}
+  readTime={readTime}
 >
   <Content />
 </Note>

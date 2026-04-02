@@ -5,6 +5,7 @@ import PostCard from '../components/PostCard.astro';
 import NoteCard from '../components/NoteCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { getReadTime } from '../utils/readTime';
 
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -40,6 +41,7 @@ const allProjects = (await getCollection('projects', ({ data }) => !data.draft))
           tags={post.data.tags}
           slug={post.id}
           cover={post.data.cover}
+          readTime={getReadTime(post.body || '')}
         />
       ))}
     </section>
