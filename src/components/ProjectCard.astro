@@ -1,0 +1,26 @@
+---
+// ProjectCard.astro — Project showcase card
+interface Props {
+  title: string;
+  description: string;
+  tech: string[];
+  status: 'active' | 'complete' | 'archived';
+  slug: string;
+}
+
+const { title, description, tech, status, slug } = Astro.props;
+---
+<article class="card">
+  <div class="card-meta">{status}</div>
+  <h3 class="card-title"><a href={`/projects/${slug}`}>{title}</a></h3>
+  <p class="card-excerpt">{description}</p>
+  <div class="tech-list">
+    {tech.map(t => <span class="tech-badge">{t}</span>)}
+  </div>
+</article>
+
+<style>
+  .tech-list {
+    margin-top: 0.5rem;
+  }
+</style>

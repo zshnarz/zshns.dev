@@ -1,17 +1,125 @@
 ---
+// index.astro — Homepage: magazine-style feed from all collections
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import NoteCard from '../components/NoteCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
 
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+
+const allNotes = (await getCollection('garden', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+
+const allProjects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
+<Base title="Home">
+  <div class="wide">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Hi, I'm zshn.</h1>
+      <p class="hero-sub">I build firmware, tinker with embedded systems, and write about what I learn along the way.</p>
+    </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+    <!-- Recent Blog Posts -->
+    <section class="home-section">
+      <div class="section-header">
+        <span>Recent Posts</span>
+        <a href="/blog" class="see-all">See all &rarr;</a>
+      </div>
+      {allPosts.map(post => (
+        <PostCard
+          title={post.data.title}
+          description={post.data.description}
+          date={post.data.date}
+          tags={post.data.tags}
+          slug={post.id}
+          cover={post.data.cover}
+        />
+      ))}
+    </section>
+
+    <!-- Garden Notes -->
+    <section class="home-section">
+      <div class="section-header">
+        <span>From the Garden</span>
+        <a href="/garden" class="see-all">See all &rarr;</a>
+      </div>
+      {allNotes.map(note => (
+        <NoteCard
+          title={note.data.title}
+          status={note.data.status}
+          tags={note.data.tags}
+          slug={note.id}
+          date={note.data.date}
+        />
+      ))}
+    </section>
+
+    <!-- Projects -->
+    <section class="home-section">
+      <div class="section-header">
+        <span>Projects</span>
+        <a href="/projects" class="see-all">See all &rarr;</a>
+      </div>
+      {allProjects.map(project => (
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          tech={project.data.tech}
+          status={project.data.status}
+          slug={project.id}
+        />
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding: var(--space-2xl) 0 var(--space-xl);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: var(--max-width-prose);
+  }
+
+  .home-section {
+    padding: var(--space-xl) 0;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .see-all {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .see-all:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
