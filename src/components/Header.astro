@@ -1,5 +1,5 @@
 ---
-// Header.astro — Site header with navigation
+// Header.astro — Site header with navigation + hamburger menu
 import ThemeToggle from './ThemeToggle.astro';
 
 const navItems = [
@@ -8,6 +8,7 @@ const navItems = [
   { href: '/projects', label: 'Projects' },
   { href: '/now', label: 'Now' },
   { href: '/about', label: 'About' },
+  { href: '/search', label: 'Search' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -15,7 +16,9 @@ const currentPath = Astro.url.pathname;
 <header class="site-header">
   <div class="header-inner wide">
     <a href="/" class="site-name">zshn</a>
-    <nav class="site-nav">
+
+    <!-- Desktop nav -->
+    <nav class="site-nav desktop-nav">
       {navItems.map(item => (
         <a
           href={item.href}
@@ -26,8 +29,45 @@ const currentPath = Astro.url.pathname;
       ))}
       <ThemeToggle />
     </nav>
+
+    <!-- Mobile: theme toggle + hamburger -->
+    <div class="mobile-controls">
+      <ThemeToggle />
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
   </div>
+
+  <!-- Mobile nav overlay -->
+  <nav class="mobile-nav" id="mobile-nav">
+    {navItems.map(item => (
+      <a
+        href={item.href}
+        class:list={['mobile-nav-link', { active: currentPath.startsWith(item.href) }]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
 </header>
+
+<script is:inline>
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const nav = document.getElementById('mobile-nav');
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+  });
+</script>
 
 <style>
   .site-header {
@@ -58,7 +98,8 @@ const currentPath = Astro.url.pathname;
     color: var(--accent);
   }
 
-  .site-nav {
+  /* Desktop nav */
+  .desktop-nav {
     display: flex;
     align-items: center;
     gap: var(--space-md);
@@ -77,8 +118,67 @@ const currentPath = Astro.url.pathname;
     color: var(--accent);
   }
 
+  /* Mobile controls */
+  .mobile-controls {
+    display: none;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .hamburger {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburger:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .hamburger .close-icon { display: none; }
+  .hamburger[aria-expanded="true"] .hamburger-icon { display: none; }
+  .hamburger[aria-expanded="true"] .close-icon { display: block; }
+
+  /* Mobile nav overlay */
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    padding: var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .mobile-nav.open {
+    display: flex;
+  }
+
+  .mobile-nav-link {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-nav-link:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.active {
+    color: var(--accent);
+  }
+
   @media (max-width: 640px) {
-    .site-nav { gap: var(--space-sm); }
-    .nav-link { font-size: 0.78rem; }
+    .desktop-nav { display: none; }
+    .mobile-controls { display: flex; }
   }
 </style>

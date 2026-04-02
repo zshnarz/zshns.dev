@@ -4,7 +4,10 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="footer-inner wide">
-    <p class="footer-copy">&copy; {year} zshn. All rights reserved.</p>
+    <div class="footer-left">
+      <p class="footer-copy">&copy; {year} zshn</p>
+      <p class="footer-license">Content <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> &middot; Code <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT</a></p>
+    </div>
     <div class="footer-links">
       <a href="https://github.com/zshnarz" target="_blank" rel="noopener">GitHub</a>
       <a href="/rss.xml" target="_blank">RSS</a>
@@ -25,10 +28,31 @@ const year = new Date().getFullYear();
     align-items: center;
   }
 
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
   .footer-copy {
     font-family: var(--font-sans);
     font-size: 0.8rem;
     color: var(--text-secondary);
+  }
+
+  .footer-license {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .footer-license a {
+    color: var(--text-secondary);
+    text-decoration-thickness: 1px;
+  }
+
+  .footer-license a:hover {
+    color: var(--accent);
   }
 
   .footer-links {
