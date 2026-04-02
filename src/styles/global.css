@@ -1,0 +1,323 @@
+/* ============================================
+   zshn.dev — Global Styles
+   Design DNA: Substack editorial + digital garden
+   ============================================ */
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Color Tokens --- */
+:root {
+  --bg: #FFFFF0;
+  --text: #333333;
+  --text-secondary: #6B6B6B;
+  --accent: #B8860B;
+  --primary: #1A5C5C;
+  --destructive: #6B1C2A;
+  --surface: #F5F5E8;
+  --border: #E0DDD0;
+  --code-bg: #F0EDE0;
+
+  --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --max-width-prose: 680px;
+  --max-width-wide: 960px;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #2B2B2B;
+  --text: #E8E8E0;
+  --text-secondary: #9B9B9B;
+  --accent: #D4A017;
+  --primary: #2A7A7A;
+  --destructive: #8B2C3A;
+  --surface: #363636;
+  --border: #444444;
+  --code-bg: #3A3A3A;
+
+  color-scheme: dark;
+}
+
+/* --- Base --- */
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+h1 { font-size: 2.2rem; margin-bottom: var(--space-lg); }
+h2 { font-size: 1.6rem; margin-top: var(--space-xl); margin-bottom: var(--space-md); }
+h3 { font-size: 1.3rem; margin-top: var(--space-lg); margin-bottom: var(--space-sm); }
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+/* --- Prose container (blog posts, notes) --- */
+.prose {
+  max-width: var(--max-width-prose);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: var(--space-lg) 0;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: var(--space-md);
+  margin: var(--space-lg) 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+.prose pre {
+  background: var(--code-bg);
+  padding: var(--space-md);
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: var(--space-lg) 0;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose ul, .prose ol {
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.prose li {
+  margin-bottom: var(--space-xs);
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--space-xl) 0;
+}
+
+/* --- Wide container (listings, homepage) --- */
+.wide {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* --- Cards (magazine style) --- */
+.card {
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-lg) 0;
+}
+
+.card:last-child {
+  border-bottom: none;
+}
+
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.card-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card-title a:hover {
+  color: var(--accent);
+}
+
+.card-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.card-excerpt {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.card-cover {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: var(--space-md);
+}
+
+/* --- Tags --- */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background: var(--surface);
+  padding: 0.2em 0.6em;
+  border-radius: 3px;
+  text-decoration: none;
+  margin-right: var(--space-xs);
+}
+
+.tag:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* --- Status pills (garden notes) --- */
+.status {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2em 0.7em;
+  border-radius: 12px;
+}
+
+.status--seedling {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.status--growing {
+  background: #FFF8E1;
+  color: #F9A825;
+}
+
+.status--evergreen {
+  background: #E0F2F1;
+  color: #00695C;
+}
+
+:root[data-theme="dark"] .status--seedling {
+  background: #1B3A1B;
+  color: #81C784;
+}
+
+:root[data-theme="dark"] .status--growing {
+  background: #3A3018;
+  color: #FFD54F;
+}
+
+:root[data-theme="dark"] .status--evergreen {
+  background: #1A3333;
+  color: #4DB6AC;
+}
+
+/* --- Section headers --- */
+.section-header {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+/* --- Page header (post/note/project top) --- */
+.page-header {
+  text-align: center;
+  padding: var(--space-2xl) 0 var(--space-xl);
+}
+
+.page-header h1 {
+  margin-bottom: var(--space-sm);
+}
+
+.page-header .meta {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* --- Project tech badges --- */
+.tech-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  margin-right: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  h1 { font-size: 1.8rem; }
+  .page-header { padding: var(--space-xl) 0 var(--space-lg); }
+}
