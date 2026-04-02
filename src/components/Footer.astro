@@ -1,0 +1,53 @@
+---
+// Footer.astro — Site footer
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="footer-inner wide">
+    <p class="footer-copy">&copy; {year} zshn. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://github.com/zshnarz" target="_blank" rel="noopener">GitHub</a>
+      <a href="/rss.xml" target="_blank">RSS</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-xl) 0;
+    margin-top: var(--space-2xl);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .footer-links a {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .footer-inner { flex-direction: column; gap: var(--space-sm); }
+  }
+</style>

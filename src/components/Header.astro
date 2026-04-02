@@ -1,0 +1,84 @@
+---
+// Header.astro — Site header with navigation
+import ThemeToggle from './ThemeToggle.astro';
+
+const navItems = [
+  { href: '/blog', label: 'Blog' },
+  { href: '/garden', label: 'Garden' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/now', label: 'Now' },
+  { href: '/about', label: 'About' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="header-inner wide">
+    <a href="/" class="site-name">zshn</a>
+    <nav class="site-nav">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: currentPath.startsWith(item.href) }]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-md) 0;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .site-name:hover {
+    color: var(--accent);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .site-nav { gap: var(--space-sm); }
+    .nav-link { font-size: 0.78rem; }
+  }
+</style>
