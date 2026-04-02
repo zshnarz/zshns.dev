@@ -4,19 +4,55 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
+// Self-hosted fonts (no Google Fonts dependency)
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/400-italic.css';
+import '@fontsource/spectral/600.css';
+import '@fontsource/spectral/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description = 'Personal site of zshn — blog, digital garden, and projects.',
   ogImage,
+  jsonLd,
 } = Astro.props;
 
 const siteTitle = title === 'Home' ? 'zshn' : `${title} — zshn`;
+const siteUrl = Astro.site?.toString() || 'https://zshn.dev';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+// Default JSON-LD for all pages (WebSite + Person)
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'zshn',
+      url: siteUrl,
+      description: 'Personal site of zshn — blog, digital garden, and projects.',
+    },
+    {
+      '@type': 'Person',
+      name: 'zshn',
+      url: siteUrl,
+      sameAs: [
+        'https://github.com/zshnarz',
+      ],
+    },
+  ],
+};
+
+const structuredData = jsonLd || defaultJsonLd;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -25,6 +61,7 @@ const siteTitle = title === 'Home' ? 'zshn' : `${title} — zshn`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{siteTitle}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="zshn RSS Feed" href="/rss.xml" />
 
@@ -32,12 +69,11 @@ const siteTitle = title === 'Home' ? 'zshn' : `${title} — zshn`;
   <meta property="og:title" content={siteTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
   {ogImage && <meta property="og:image" content={ogImage} />}
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <!-- Theme (inline to prevent flash) -->
   <script is:inline>
