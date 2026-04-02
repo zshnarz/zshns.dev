@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Now" description="What I'm doing now.">
+  <div class="prose">
+    <header class="page-header">
+      <h1>Now</h1>
+      <p class="now-updated">Last updated: April 2026</p>
+    </header>
+
+    <p>This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a> — a snapshot of what I'm currently focused on.</p>
+
+    <h2>Work</h2>
+    <p>Working on WakeCap firmware — Modbus RTU addon boards, mesh networking, and IoT sensor integration.</p>
+
+    <h2>Learning</h2>
+    <p>Going through a learning sprint covering Git, Linux CLI, code reading, Python debugging, and testing.</p>
+
+    <h2>Building</h2>
+    <p>This personal site. Also maintaining the Hardware Labs interactive learning platform.</p>
+  </div>
+</Base>
+
+<style>
+  .now-updated {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+</style>
