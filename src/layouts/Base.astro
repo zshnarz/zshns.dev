@@ -28,7 +28,7 @@ const {
 } = Astro.props;
 
 const siteTitle = title === 'Home' ? 'zshn' : `${title} — zshn`;
-const siteUrl = Astro.site?.toString() || 'https://zshn.dev';
+const siteUrl = Astro.site?.toString() || 'https://zshns.dev';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 
 // Default JSON-LD for all pages (WebSite + Person)

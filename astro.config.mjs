@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://zshn.dev',
+  site: 'https://zshns.dev',
   output: 'static',
 });
